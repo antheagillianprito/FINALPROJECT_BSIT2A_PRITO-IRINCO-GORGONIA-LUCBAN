@@ -6,7 +6,11 @@ A Python console app that finds a route between two places using BFS or DFS.
 
 - **Municipality:** Catarman, Northern Samar
 - **Area modeled:** The main town center area
-- **Assumptions:** The map is simplified. All roads can be used in both directions, and distances are not considered. Connections are assumed from how close places are. Capul Island is outside Catarman and was added with no road to test the "no route" case.
+- **Assumptions:** The map is simplified. All roads can be used in both directions, and distances are not considered. Connections are simplified from the street layout on Google Maps. Capul Island is outside Catarman and was added with no road to test the "no route" case.
+
+![Simplified map of Catarman](catarman_map.png)
+
+Place positions and streets were traced from Google Maps.
 
 ## How to run
 
@@ -47,29 +51,29 @@ BFS:
 
 ```
 Route found using BFS (3 roads):
-Municipal Hall -> Cathedral -> Public Market -> Bus Terminal
+Cathedral -> 578 Emporium -> Jollibee -> Public Market
 ```
 
 DFS:
 
 ```
-Route found using DFS (4 roads):
-Municipal Hall -> Cathedral -> Public Market -> Jollibee Jacinto Street -> Bus Terminal
+Route found using DFS (12 roads):
+Cathedral -> Freedom Park -> Provincial Hospital -> Central School Court -> Turbanada Transport -> Collin's Coffee Shop -> Verena's Restaurant -> Anbero Inn -> 578 Emporium -> GV Hotel -> GEO Hardware -> Hilotin Spa -> Public Market
 ```
 
 No route:
 
 ```
-No route exists from Municipal Hall to Capul Island.
+No route exists from Cathedral to Capul Island.
 ```
 
 ## Testing
 
 | Test | Expected result |
 |---|---|
-| Municipal Hall to Bus Terminal, BFS | Route with 3 roads |
-| Municipal Hall to Bus Terminal, DFS | Valid route (4 roads on our map) |
-| Municipal Hall to Capul Island | "No route exists" message |
+| Cathedral to Public Market, BFS | Route with 3 roads |
+| Cathedral to Public Market, DFS | Valid route (12 roads on our map) |
+| Cathedral to Capul Island | "No route exists" message |
 | Unknown location, such as "Mall" | "Unknown location" message |
 
 We also checked that every pair of consecutive places in each route is connected in `graph.py`.
